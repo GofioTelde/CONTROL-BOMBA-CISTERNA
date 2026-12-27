@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <style>
+    .box { fill: #f4f6f8; stroke: #333; stroke-width: 2; }
+    .nano { fill: #1d5c96; stroke: #0f3a63; stroke-width: 2; }
+    .pinL { fill: #fff; font-weight: 600; }
+    .title { font-size: 15px; font-weight: 700; }
+    .lbl { paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+    .w { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .dot { stroke: #333; stroke-width: 1.5; fill: #fff; }
+    .small { font-size: 11px; fill: #555; }
+  </style>
+
+  <rect width="1200" height="820" fill="#ffffff"/>
+
+  <!-- Titulo -->
+  <text x="20" y="34" font-size="20" font-weight="700">Esquema de conexiones: control de bomba de cisterna</text>
+  <text x="20" y="56" class="small">Arduino Nano 3 (ATmega168 o ATmega328P, mismo conexionado) + sensor MPS20N0040D con chip HX710B + módulo de relé + motor 220 V</text>
+
+  <!-- Zona 220 V -->
+  <rect x="935" y="75" width="255" height="630" fill="#fdecea" stroke="#c0392b" stroke-width="2" stroke-dasharray="8 5" rx="8"/>
+  <text x="1062" y="695" text-anchor="middle" font-weight="700" fill="#c0392b">⚠ ZONA 220 V</text>
+
+  <!-- ================= CABLES BAJA TENSION ================= -->
+  <!-- Bus GND -->
+  <path class="w" stroke="#111" d="M140 770 H705"/>
+  <text x="150" y="790" class="small">GND común (todas las masas unidas)</text>
+
+  <!-- Sensor VCC -> Nano 5V -->
+  <path class="w" stroke="#e02424" d="M320 170 H430"/>
+  <!-- Sensor GND -> bus -->
+  <path class="w" stroke="#111" d="M320 210 H360 V770"/>
+  <!-- Sensor OUT -> D2 -->
+  <path class="w" stroke="#d4a017" d="M320 260 H430"/>
+  <!-- Sensor SCK -> D3 -->
+  <path class="w" stroke="#e67e22" d="M320 300 H430"/>
+
+  <!-- D4 -> puente -> GND -->
+  <path class="w" stroke="#8e44ad" d="M430 360 H300 V600"/>
+  <path class="w" stroke="#111" d="M300 650 V770"/>
+  <!-- D5 -> pulsador ALTO -> GND -->
+  <path class="w" stroke="#2471a3" d="M430 410 H225 V600"/>
+  <path class="w" stroke="#111" d="M225 650 V770"/>
+  <!-- D6 -> pulsador BAJO -> GND -->
+  <path class="w" stroke="#17a589" d="M430 460 H150 V600"/>
+  <path class="w" stroke="#111" d="M150 650 V770"/>
+
+  <!-- Nano GND -> bus -->
+  <path class="w" stroke="#111" d="M520 540 V770"/>
+
+  <!-- Nano 5V -> rele VCC -->
+  <path class="w" stroke="#e02424" d="M610 170 H690 V230 H720"/>
+  <!-- D7 -> rele IN -->
+  <path class="w" stroke="#c2185b" d="M610 280 H720"/>
+  <!-- Rele GND -> bus -->
+  <path class="w" stroke="#111" d="M720 330 H705 V770"/>
+
+  <!-- D13 -> resistencia -> LED -> GND -->
+  <path class="w" stroke="#7f8c8d" d="M610 400 H640 V560"/>
+  <path class="w" stroke="#7f8c8d" d="M640 600 V640"/>
+  <path class="w" stroke="#111" d="M640 676 V770"/>
+
+  <!-- Cargador USB -> Nano -->
+  <path class="w" stroke="#555" d="M630 86 H520 V98"/>
+
+  <!-- ================= CABLES 220 V ================= -->
+  <!-- Fase -> COM -->
+  <path class="w" stroke="#8b4513" stroke-width="4" d="M1000 140 V230 H910"/>
+  <!-- NO -> motor -->
+  <path class="w" stroke="#8b4513" stroke-width="4" d="M910 280 H965 V560 H1035"/>
+  <!-- Neutro -> motor -->
+  <path class="w" stroke="#1f5fbf" stroke-width="4" d="M1080 140 V515"/>
+  <!-- Tierra -> carcasa motor -->
+  <path class="w" stroke="#3a9a3a" stroke-width="4" d="M1150 140 V650 H1080 V605"/>
+  <path class="w" stroke="#f1c40f" stroke-width="2" stroke-dasharray="6 6" d="M1150 140 V650 H1080 V605"/>
+
+  <!-- ================= CISTERNA ================= -->
+  <rect x="22" y="190" width="100" height="140" fill="none" stroke="#333" stroke-width="2"/>
+  <rect x="24" y="240" width="96" height="88" fill="#aed6f1"/>
+  <rect x="64" y="178" width="14" height="140" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <rect x="65.5" y="270" width="11" height="47" fill="#aed6f1"/>
+  <path class="w" stroke="#555" stroke-width="4" d="M71 178 V150 H130 V200 H150"/>
+  <text x="72" y="350" text-anchor="middle" font-weight="600">Cisterna</text>
+  <text x="72" y="366" text-anchor="middle" class="small">tubo con aire,</text>
+  <text x="72" y="380" text-anchor="middle" class="small">abierto abajo</text>
+  <text x="100" y="142" class="small">manguera</text>
+
+  <!-- ================= SENSOR ================= -->
+  <rect class="box" x="150" y="130" width="170" height="195" rx="6"/>
+  <text x="235" y="98" text-anchor="middle" class="title">Sensor de presión</text>
+  <text x="235" y="116" text-anchor="middle" class="small">MPS20N0040D + chip HX710B</text>
+  <circle cx="150" cy="200" r="6" fill="#555"/>
+  <text x="300" y="175" text-anchor="end">VCC</text>
+  <text x="300" y="215" text-anchor="end">GND</text>
+  <text x="300" y="265" text-anchor="end">OUT</text>
+  <text x="300" y="305" text-anchor="end">SCK</text>
+  <text x="170" y="240" class="small">HX710B</text>
+  <text x="170" y="254" class="small">(no "7108")</text>
+  <circle class="dot" cx="320" cy="170" r="4"/><circle class="dot" cx="320" cy="210" r="4"/>
+  <circle class="dot" cx="320" cy="260" r="4"/><circle class="dot" cx="320" cy="300" r="4"/>
+
+  <!-- ================= NANO ================= -->
+  <rect x="630" y="64" width="120" height="46" rx="6" fill="#fff" stroke="#555" stroke-width="2"/>
+  <text x="690" y="84" text-anchor="middle" font-weight="600">Cargador</text>
+  <text x="690" y="101" text-anchor="middle">USB 5 V</text>
+  <rect x="495" y="98" width="50" height="22" fill="#bbb" stroke="#555"/>
+  <text x="520" y="114" text-anchor="middle" font-size="11">USB</text>
+
+  <rect class="nano" x="430" y="120" width="180" height="420" rx="8"/>
+  <text x="520" y="510" text-anchor="middle" class="pinL" font-size="15">ARDUINO</text>
+  <text x="520" y="528" text-anchor="middle" class="pinL">NANO V3</text>
+  <text class="pinL" x="440" y="175">5V</text>
+  <text class="pinL" x="440" y="265">D2</text>
+  <text class="pinL" x="440" y="305">D3</text>
+  <text class="pinL" x="440" y="365">D4</text>
+  <text class="pinL" x="440" y="415">D5</text>
+  <text class="pinL" x="440" y="465">D6</text>
+  <text class="pinL" x="600" y="175" text-anchor="end">5V</text>
+  <text class="pinL" x="600" y="285" text-anchor="end">D7</text>
+  <text class="pinL" x="600" y="405" text-anchor="end">D13</text>
+  <text class="pinL" x="520" y="555" text-anchor="middle" fill="#111" style="fill:#111">GND</text>
+  <circle class="dot" cx="430" cy="170" r="4"/><circle class="dot" cx="430" cy="260" r="4"/>
+  <circle class="dot" cx="430" cy="300" r="4"/><circle class="dot" cx="430" cy="360" r="4"/>
+  <circle class="dot" cx="430" cy="410" r="4"/><circle class="dot" cx="430" cy="460" r="4"/>
+  <circle class="dot" cx="610" cy="170" r="4"/><circle class="dot" cx="610" cy="280" r="4"/>
+  <circle class="dot" cx="610" cy="400" r="4"/><circle class="dot" cx="520" cy="540" r="4"/>
+  <circle cx="575" cy="140" r="5" fill="#f39c12"/>
+  <text x="565" y="144" text-anchor="end" font-size="10" fill="#fff">LED "L" = D13</text>
+
+  <!-- ================= PUENTE Y PULSADORES ================= -->
+  <!-- Puente D4 -->
+  <rect x="292" y="600" width="16" height="12" fill="#333"/>
+  <rect x="292" y="638" width="16" height="12" fill="#333"/>
+  <rect x="286" y="594" width="28" height="62" rx="6" fill="#8e44ad" fill-opacity="0.35" stroke="#8e44ad" stroke-width="2"/>
+  <text x="300" y="690" text-anchor="middle" class="lbl" font-weight="600">Puente (D4)</text>
+  <text x="300" y="706" text-anchor="middle" class="lbl small">quitar / poner</text>
+
+  <!-- Pulsador ALTO -->
+  <circle class="dot" cx="225" cy="604" r="5"/><circle class="dot" cx="225" cy="646" r="5"/>
+  <path d="M237 598 V652 M237 625 H252 M252 615 V635" stroke="#333" stroke-width="2.5" fill="none"/>
+  <text x="225" y="690" text-anchor="middle" class="lbl" font-weight="600">Pulsador</text>
+  <text x="225" y="706" text-anchor="middle" class="lbl" font-weight="600">ALTO (D5)</text>
+
+  <!-- Pulsador BAJO -->
+  <circle class="dot" cx="150" cy="604" r="5"/><circle class="dot" cx="150" cy="646" r="5"/>
+  <path d="M162 598 V652 M162 625 H177 M177 615 V635" stroke="#333" stroke-width="2.5" fill="none"/>
+  <text x="150" y="690" text-anchor="middle" class="lbl" font-weight="600">Pulsador</text>
+  <text x="150" y="706" text-anchor="middle" class="lbl" font-weight="600">BAJO (D6)</text>
+
+  <!-- ================= LED EXTERNO ================= -->
+  <rect x="630" y="560" width="20" height="40" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="658" y="585" font-size="12">220 Ω</text>
+  <path d="M626 640 H654 L640 664 Z" fill="#f39c12" stroke="#333" stroke-width="2"/>
+  <path d="M626 666 H654" stroke="#333" stroke-width="2.5"/>
+  <path d="M658 646 l10 -8 M662 656 l10 -8" stroke="#f39c12" stroke-width="2"/>
+  <text x="684" y="660" font-size="12">LED externo</text>
+  <text x="684" y="675" class="small">(opcional)</text>
+
+  <!-- ================= RELE ================= -->
+  <rect class="box" x="720" y="190" width="190" height="170" rx="6"/>
+  <text x="815" y="168" text-anchor="middle" class="title">Módulo relé 5 V</text>
+  <text x="815" y="184" text-anchor="middle" class="small">(o relé + contactor)</text>
+  <text x="732" y="235">VCC</text>
+  <text x="732" y="285">IN</text>
+  <text x="732" y="335">GND</text>
+  <text x="898" y="235" text-anchor="end">COM</text>
+  <text x="898" y="285" text-anchor="end">NO</text>
+  <text x="898" y="335" text-anchor="end" fill="#999">NC</text>
+  <text x="815" y="290" text-anchor="middle" font-size="22">⎍</text>
+  <circle class="dot" cx="720" cy="230" r="4"/><circle class="dot" cx="720" cy="280" r="4"/>
+  <circle class="dot" cx="720" cy="330" r="4"/><circle class="dot" cx="910" cy="230" r="4"/>
+  <circle class="dot" cx="910" cy="280" r="4"/><circle class="dot" cx="910" cy="330" r="4"/>
+  <text x="918" y="345" class="small">no usar</text>
+
+  <!-- ================= LINEA 220 V Y MOTOR ================= -->
+  <rect x="955" y="88" width="225" height="52" rx="6" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+  <text x="1067" y="106" text-anchor="middle" font-weight="600" font-size="12">Línea 220 V (tras magnetotérmico</text>
+  <text x="1067" y="121" text-anchor="middle" font-weight="600" font-size="12">y diferencial)</text>
+  <text x="1000" y="156" text-anchor="middle" class="lbl" font-size="11" fill="#8b4513">FASE</text>
+  <text x="1080" y="156" text-anchor="middle" class="lbl" font-size="11" fill="#1f5fbf">NEUTRO</text>
+  <text x="1150" y="156" text-anchor="middle" class="lbl" font-size="11" fill="#3a9a3a">TIERRA</text>
+
+  <circle cx="1080" cy="560" r="45" fill="#fff" stroke="#333" stroke-width="3"/>
+  <text x="1080" y="558" text-anchor="middle" font-size="24" font-weight="700">M</text>
+  <text x="1080" y="578" text-anchor="middle" font-size="12">~ 220 V</text>
+  <text x="1080" y="630" text-anchor="middle" class="lbl" font-weight="600">Bomba</text>
+
+  <text x="952" y="470" class="lbl small" transform="rotate(-90 952 470)">el relé corta la FASE</text>
+
+  <!-- ================= LEYENDA ================= -->
+  <g transform="translate(735 720)">
+    <text x="0" y="0" font-weight="700">Colores</text>
+    <path d="M0 16 h22" stroke="#e02424" stroke-width="3"/><text x="28" y="20">5 V</text>
+    <path d="M70 16 h22" stroke="#111" stroke-width="3"/><text x="98" y="20">GND</text>
+    <path d="M150 16 h22" stroke="#d4a017" stroke-width="3"/><text x="178" y="20">OUT→D2</text>
+    <path d="M250 16 h22" stroke="#e67e22" stroke-width="3"/><text x="278" y="20">SCK→D3</text>
+    <path d="M0 40 h22" stroke="#c2185b" stroke-width="3"/><text x="28" y="44">D7→relé</text>
+    <path d="M110 40 h22" stroke="#8b4513" stroke-width="4"/><text x="138" y="44">Fase</text>
+    <path d="M190 40 h22" stroke="#1f5fbf" stroke-width="4"/><text x="218" y="44">Neutro</text>
+    <path d="M280 40 h22" stroke="#3a9a3a" stroke-width="4"/><path d="M280 40 h22" stroke="#f1c40f" stroke-width="2" stroke-dasharray="6 6"/><text x="308" y="44">Tierra</text>
+    <text x="0" y="66" class="small">Los dos "5V" del Nano son el mismo pin.</text>
+    <text x="0" y="81" class="small">Pulsadores y puente sin resistencia (pull-up interna).</text>
+  </g>
+</svg>
