@@ -2,7 +2,7 @@
 
 **Sensor: HX710B** (módulo de presión MPS20N0040D + HX710B). **Placa:** Arduino Nano.
 
-Controla el motor (220 V AC) de la cisterna del baño del sótano, que eleva el agua unos 2 m hasta la cloaca de la calle. Sustituye al antiguo presostato de membrana de goma, que se deterioró y ya no tiene repuesto.
+Controla el motor (220 V AC) de la bomba de un baño de sótano, que eleva el agua unos 2 m hasta la cloaca de la calle. La cisterna del inodoro está siempre llena: al tirar de ella el agua baja, la bomba arranca con el nivel BAJO y expulsa el agua hacia la calle; la cisterna se vuelve a llenar y, al llegar al nivel ALTO, la bomba se para. Sustituye al antiguo presostato de membrana de goma, que se deterioró y ya no tiene repuesto.
 
 La bomba se enciende y se apaga entre dos niveles de agua (ALTO y BAJO), que se guardan con pulsadores, sin tocar el programa.
 
@@ -59,7 +59,10 @@ Todo tiene que quedar **hermético**: si hay una fuga de aire, la lectura se des
 | Sin puente | nivel BAJO | nivel ALTO |
 | Con puente (D4 a GND) | nivel ALTO | nivel BAJO |
 
-Para vaciar la cisterna hacia la calle, la bomba tiene que arrancar con el nivel ALTO, así que hay que **poner el puente**. Comprueba cuál es tu caso antes de dejarlo funcionando.
+- **Sin puente (el caso de este proyecto):** cisterna de inodoro que siempre está llena. La bomba arranca cuando se vacía y se para cuando se ha vuelto a llenar.
+- **Con puente:** depósito que se va llenando y que la bomba tiene que vaciar, por ejemplo un pozo de achique.
+
+Comprueba cuál es tu caso antes de dejarlo funcionando.
 
 ## Guardar los niveles
 
