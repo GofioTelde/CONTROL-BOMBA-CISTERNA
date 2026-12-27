@@ -1,4 +1,6 @@
-# Control de bomba de cisterna con Arduino
+# Control de bomba de cisterna con Arduino y sensor HX710B
+
+**Sensor: HX710B** (módulo de presión MPS20N0040D + HX710B). **Placa:** Arduino Nano.
 
 Controla el motor (220 V AC) de la cisterna del baño del sótano, que eleva el agua unos 2 m hasta la cloaca de la calle. Sustituye al antiguo presostato de membrana de goma, que se deterioró y ya no tiene repuesto.
 
