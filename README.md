@@ -166,3 +166,7 @@ Los niveles ALTO y BAJO no están en el código: se guardan con los pulsadores.
 ## Seguridad
 
 Para la parte de 220 V, trabaja siempre con la luz cortada. La instalación necesita magnetotérmico, diferencial y toma de tierra en el motor, y todo dentro de una caja estanca: el sótano es húmedo.
+
+## Licencia
+
+[MIT](LICENSE): puedes usarlo, modificarlo y compartirlo libremente, manteniendo el aviso de licencia. Se ofrece sin garantía.
