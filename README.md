@@ -6,6 +6,12 @@ Controla el motor (220 V AC) de la bomba de un baño de sótano, que eleva el ag
 
 La bomba se enciende y se apaga entre dos niveles de agua (ALTO y BAJO), que se guardan con pulsadores, sin tocar el programa.
 
+## Vídeo
+
+Simulación del funcionamiento, explicada paso a paso (5 min 29 s): https://youtu.be/rz9ZY9sdAxM
+
+[![Ver el vídeo en YouTube](https://i.ytimg.com/vi/rz9ZY9sdAxM/hqdefault.jpg)](https://youtu.be/rz9ZY9sdAxM)
+
 ## Material
 
 - Arduino Nano 3 clónico con chip **ATmega168** (también vale uno con ATmega328P)
